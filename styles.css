@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1017;
+  --panel: rgba(8, 14, 26, 0.9);
+  --text: #edf2ff;
+  --accent: #59f0ff;
+  --accent2: #ff7fd8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a2740, #080b13 60%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.app { max-width: 980px; margin: 0 auto; padding: 16px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stats { display: flex; gap: 12px; font-size: 14px; }
+.game-area { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+canvas {
+  width: min(90vw, 720px);
+  height: min(90vw, 720px);
+  background: #050910;
+  border: 2px solid #21344a;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(89, 240, 255, 0.15);
+}
+.panel {
+  position: absolute; inset: 0;
+  background: rgba(3, 7, 16, 0.86);
+  backdrop-filter: blur(2px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  text-align: center;
+  padding: 20px;
+}
+.panel.active { display: flex; }
+button, select, input[type="range"] {
+  font: inherit;
+}
+button {
+  border: 1px solid #365173;
+  background: linear-gradient(180deg, #182841, #0d1525);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+label { display: flex; gap: 10px; align-items: center; }
+.records { opacity: 0.9; }
+.leaderboard {
+  width: 220px;
+  background: var(--panel);
+  border: 1px solid #273953;
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 360px;
+  overflow: auto;
+}
+.leaderboard ol { padding-left: 20px; margin: 4px 0; }
+.debug {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(1, 7, 16, 0.82);
+  border: 1px solid #386086;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.hidden { display: none; }
+.touch-controls {
+  margin-top: 14px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.touch-controls div { display: flex; gap: 8px; }
+.touch-controls button { min-width: 64px; min-height: 44px; }
+@media (max-width: 900px) {
+  .game-area { grid-template-columns: 1fr; }
+  .leaderboard { width: 100%; }
+}
+@media (pointer: coarse) {
+  .touch-controls { display: flex; }
+}

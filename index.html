@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>增强版贪吃蛇</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>🐍 增强版贪吃蛇</h1>
+      <div class="stats">
+        <span>分数: <b id="score">0</b></span>
+        <span>关卡: <b id="level">1</b></span>
+        <span>速度: <b id="speed">1.0x</b></span>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <canvas id="gameCanvas" width="720" height="720" aria-label="Snake game canvas"></canvas>
+
+      <section id="menuPanel" class="panel active">
+        <h2>主菜单</h2>
+        <button id="startBtn">开始游戏</button>
+        <button id="modeBtn">模式选择</button>
+        <button id="settingsBtn">设置</button>
+        <button id="helpBtn">帮助</button>
+        <div class="records">
+          <p>最高分：<b id="bestScore">0</b></p>
+          <p>最高关卡：<b id="bestLevel">1</b></p>
+        </div>
+      </section>
+
+      <section id="modePanel" class="panel">
+        <h2>模式选择</h2>
+        <button data-mode="classic" class="mode-select">经典模式</button>
+        <button data-mode="level" class="mode-select">关卡模式</button>
+        <p id="modeHint">当前模式：经典模式</p>
+        <button class="back-menu">返回菜单</button>
+      </section>
+
+      <section id="settingsPanel" class="panel">
+        <h2>设置</h2>
+        <label>皮肤
+          <select id="skinSelect">
+            <option value="neon">霓虹</option>
+            <option value="retro">复古</option>
+          </select>
+        </label>
+        <label>静音
+          <input type="checkbox" id="muteToggle" />
+        </label>
+        <label>音量
+          <input type="range" id="volumeRange" min="0" max="1" step="0.01" value="0.6" />
+        </label>
+        <label>调试面板
+          <input type="checkbox" id="debugToggle" />
+        </label>
+        <button class="back-menu">返回菜单</button>
+      </section>
+
+      <section id="helpPanel" class="panel">
+        <h2>帮助</h2>
+        <ul>
+          <li>PC 控制：方向键 / WASD</li>
+          <li>移动端：在画布滑动或点击下方方向键</li>
+          <li>目标：吃食物得分，收集道具触发增益/减益</li>
+          <li>经典模式：撞墙或撞自己结束</li>
+          <li>关卡模式：每 5 个食物升级，增加障碍和规则变化</li>
+        </ul>
+        <button class="back-menu">返回菜单</button>
+      </section>
+
+      <section id="gameOverPanel" class="panel">
+        <h2>游戏结束</h2>
+        <p id="gameOverText"></p>
+        <button id="retryBtn">再来一局</button>
+        <button class="back-menu">返回菜单</button>
+      </section>
+
+      <section id="leaderboardPanel" class="leaderboard">
+        <h3>最近战绩</h3>
+        <ol id="leaderboard"></ol>
+      </section>
+
+      <section id="debugPanel" class="debug hidden">
+        <h4>调试面板</h4>
+        <p>FPS: <span id="dbgFps">0</span></p>
+        <p>State: <span id="dbgState">menu</span></p>
+        <p>Seed: <span id="dbgSeed">-</span></p>
+        <p>Effects: <span id="dbgEffects">none</span></p>
+      </section>
+    </main>
+
+    <div class="touch-controls">
+      <button data-dir="up">↑</button>
+      <div>
+        <button data-dir="left">←</button>
+        <button data-dir="down">↓</button>
+        <button data-dir="right">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
